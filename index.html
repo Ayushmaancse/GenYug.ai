@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GenYug AI — Uniquely Professional Intelligence</title>
+
+    <!-- Fonts: Outfit (Sans) and JetBrains Mono (Tech/Terminal vibe) -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap"
+        rel="stylesheet" />
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <!-- Custom Cursor -->
+    <div class="cursor-glow" id="cursorGlow"></div>
+
+    <div class="app-layout">
+
+        <!-- ==========================================
+             FIXED SIDEBAR (Command Center) 
+             ========================================== -->
+        <aside class="sidebar">
+            <div class="sidebar-top">
+                <!-- Branding -->
+                <a href="#" class="brand-logo">
+                    <div class="logo-mark"><i data-lucide="zap" stroke-width="2.5"></i></div>
+                    <span class="brand-text">GenYug <span class="gradient-text">AI</span></span>
+                </a>
+
+                <!-- Navigation -->
+                <nav class="side-nav">
+                    <a href="#vision" class="nav-item">
+                        <span class="nav-num">01</span>
+                        <span class="nav-label">System Vision</span>
+                    </a>
+                    <a href="#capabilities" class="nav-item">
+                        <span class="nav-num">02</span>
+                        <span class="nav-label">Core Capabilities</span>
+                    </a>
+                    <a href="#process" class="nav-item">
+                        <span class="nav-num">03</span>
+                        <span class="nav-label">Execution Process</span>
+                    </a>
+                    <a href="#why-us" class="nav-item">
+                        <span class="nav-num">04</span>
+                        <span class="nav-label">The GenYug Edge</span>
+                    </a>
+                    <a href="#stories" class="nav-item">
+                        <span class="nav-num">05</span>
+                        <span class="nav-label">Client Intelligence</span>
+                    </a>
+                    <a href="#engage" class="nav-item">
+                        <span class="nav-num">06</span>
+                        <span class="nav-label">Engage Protocol</span>
+                    </a>
+                </nav>
+            </div>
+
+            <!-- Integrated Chatbot Widget (Always visible on desktop) -->
+            <div class="sidebar-bottom">
+                <div class="integrated-chat">
+                    <div class="chat-header">
+                        <div class="chat-avatar"><i data-lucide="bot"></i></div>
+                        <div class="chat-identity">
+                            <h4>GenYug AI</h4>
+                            <span class="status"><span class="pulse-dot"></span> Online</span>
+                        </div>
+                    </div>
+
+                    <div class="chat-body" id="chatMessages">
+                        <div class="msg bot-msg">
+                            <div class="chat-bubble">GenYug AI — Live.<br />Analyzing your workflow...<br />Efficiency
+                                up by 340%. How can we automate you today?</div>
+                            <span class="msg-time">Now</span>
+                        </div>
+                        <div class="quick-replies" id="quickReplies">
+                            <button data-msg="Show me your capabilities">Capabilities</button>
+                            <button data-msg="What is the pricing model?">Pricing</button>
+                        </div>
+                    </div>
+
+                    <div class="chat-typing" id="chatTyping" style="display: none;">
+                        <span></span><span></span><span></span>
+                    </div>
+
+                    <div class="chat-input-area">
+                        <input type="text" id="chatInput" placeholder="Enter query..." autocomplete="off" />
+                        <button id="chatSend"><i data-lucide="send" width="16" height="16"></i></button>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- ==========================================
+             SCROLLABLE MAIN CONTENT (Bento Grid)
+             ========================================== -->
+        <main class="main-content" id="mainScroll">
+
+            <!-- SECTION 1: VISION (HERO) -->
+            <section class="section" id="vision">
+                <div class="bento-grid-hero">
+
+                    <!-- Massive Hero Block -->
+                    <div class="bento-box hero-box">
+                        <canvas id="particleCanvas"></canvas>
+                        <div class="hero-content">
+                            <div class="mono-badge">[ SYSTEM.ONLINE ]</div>
+                            <h1 class="mega-title">
+                                Beyond<br />
+                                <span class="gradient-text animated-gradient">Standard</span><br />
+                                Intelligence.
+                            </h1>
+                            <p class="hero-desc">
+                                From intelligent chatbots to full-scale automation systems — we build AI that works for
+                                you, 24/7. Reimagining the future of enterprise execution.
+                            </p>
+                            <div class="hero-actions">
+                                <a href="#engage" class="btn btn-primary magnetic">
+                                    <span>Initialize Project</span>
+                                    <i data-lucide="arrow-right"></i>
+                                </a>
+                                <a href="#capabilities" class="btn btn-ghost magnetic">
+                                    <span>Scroll to explore</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Stat Cubes -->
+                    <div class="bento-box stat-box">
+                        <i data-lucide="activity" class="stat-icon drop-indigo"></i>
+                        <h2 class="stat-val" data-target="98">0</h2><span class="stat-suffix">%</span>
+                        <p class="stat-label">Client Satisfaction</p>
+                    </div>
+
+                    <div class="bento-box stat-box">
+                        <i data-lucide="cpu" class="stat-icon drop-teal"></i>
+                        <h2 class="stat-val" data-target="50">0</h2><span class="stat-suffix">+</span>
+                        <p class="stat-label">Enterprise Clients</p>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- SCROLLING MARQUEE -->
+            <div class="marquee-container">
+                <div class="marquee-text">
+                    <span>AI Agents</span> <span class="sep">◆</span>
+                    <span>Workflow Automation</span> <span class="sep">◆</span>
+                    <span>Custom LLM Solutions</span> <span class="sep">◆</span>
+                    <span>Data Intelligence</span> <span class="sep">◆</span>
+                    <span>ChatBot Development</span> <span class="sep">◆</span>
+                    <span>Computer Vision</span> <span class="sep">◆</span>
+                    <span>Voice AI</span> <span class="sep">◆</span>
+                    <span>NLP Solutions</span> <span class="sep">◆</span>
+                    <span>AI Agents</span> <span class="sep">◆</span>
+                    <span>Workflow Automation</span> <span class="sep">◆</span>
+                    <span>Custom LLM Solutions</span> <span class="sep">◆</span>
+                    <span>Data Intelligence</span> <span class="sep">◆</span>
+                    <span>ChatBot Development</span> <span class="sep">◆</span>
+                    <span>Computer Vision</span> <span class="sep">◆</span>
+                    <span>Voice AI</span> <span class="sep">◆</span>
+                    <span>NLP Solutions</span> <span class="sep">◆</span>
+                </div>
+            </div>
+
+            <!-- SECTION 2: CAPABILITIES (SERVICES) -->
+            <section class="section" id="capabilities">
+                <div class="section-header">
+                    <h2 class="section-title">AI Solutions, Reimagined</h2>
+                    <p class="section-subtitle">Modular, highly-scalable architectures capable of replacing obsolete
+                        workflows.</p>
+                </div>
+
+                <div class="bento-grid-caps">
+
+                    <!-- Service 1: Custom AI Agents -->
+                    <div class="bento-box tall-box featured-box">
+                        <div class="box-icon drop-indigo"><i data-lucide="network"></i></div>
+                        <h3>Custom AI Agents</h3>
+                        <p>Bespoke AI agents that understand your domain. From customer support to data analysis — your
+                            AI, your rules, your outcome.</p>
+                        <ul class="tech-list" style="margin-top:20px;">
+                            <li><i data-lucide="check-circle-2"></i> LLM Fine-tuning & RAG systems</li>
+                            <li><i data-lucide="check-circle-2"></i> Context-aware Conversations</li>
+                            <li><i data-lucide="check-circle-2"></i> Multi-agent Orchestration</li>
+                        </ul>
+                    </div>
+
+                    <!-- Service 2: Intelligent Automation -->
+                    <div class="bento-box wide-box"
+                        style="display:flex; flex-direction:column; justify-content:center;">
+                        <div class="box-inner-flex">
+                            <div class="box-content">
+                                <div class="box-icon drop-teal"><i data-lucide="workflow"></i></div>
+                                <h3>Intelligent Automation</h3>
+                                <p>End-to-end workflow automation powered by AI. Eliminate repetitive tasks, reduce
+                                    errors, and boost operational efficiency.</p>
+                                <ul class="tech-list" style="margin-top:10px;">
+                                    <li><i data-lucide="check-circle-2"></i> RPA + AI Integration</li>
+                                    <li><i data-lucide="check-circle-2"></i> Multi-step Orchestration</li>
+                                    <li><i data-lucide="check-circle-2"></i> Real-time Monitoring & Alerts</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Service 3: AI Chatbot & Voice Bots -->
+                    <div class="bento-box square-box" style="position:relative;">
+                        <div
+                            style="position:absolute; top: 1rem; right: 1rem; background: var(--teal); color:#000; font-size:0.7rem; padding: 2px 8px; border-radius: 4px; font-weight:700;">
+                            Most Popular</div>
+                        <div class="box-icon drop-viol"><i data-lucide="bot"></i></div>
+                        <h3>AI Chatbots & Voice Bots</h3>
+                        <p>Deploy hyper-intelligent chatbots on WhatsApp, web, and apps. Voice-enabled, multi-lingual,
+                            and trained on your data.</p>
+                        <ul class="tech-list" style="margin-top:10px;">
+                            <li><i data-lucide="message-square"></i> WhatsApp & Telegram Bots</li>
+                            <li><i data-lucide="mic"></i> Voice AI Integration</li>
+                        </ul>
+                    </div>
+
+                    <!-- Service 4: Data Intelligence -->
+                    <div class="bento-box square-box">
+                        <div class="box-icon drop-gold"><i data-lucide="database"></i></div>
+                        <h3>Data Intelligence & Analytics</h3>
+                        <p>Turn raw data into actionable insights with predictive models and anomaly detection
+                            dashboards.</p>
+                        <ul class="tech-list" style="margin-top:10px;">
+                            <li><i data-lucide="line-chart"></i> Predictive Analytics</li>
+                            <li><i data-lucide="layout-dashboard"></i> BI Dashboards</li>
+                        </ul>
+                    </div>
+
+                    <!-- Service 5: Computer Vision -->
+                    <div class="bento-box square-box">
+                        <div class="box-icon drop-indigo"><i data-lucide="scan-eye"></i></div>
+                        <h3>Computer Vision</h3>
+                        <p>Object detection and visual inspection powered by state-of-the-art deep learning models.</p>
+                        <ul class="tech-list" style="margin-top:10px;">
+                            <li><i data-lucide="scan"></i> OCR Processing & Tracking</li>
+                            <li><i data-lucide="camera"></i> Quality Inspection Systems</li>
+                        </ul>
+                    </div>
+
+                    <!-- Service 6: AI Integration & APIs -->
+                    <div class="bento-box square-box">
+                        <div class="box-icon drop-teal"><i data-lucide="blocks"></i></div>
+                        <h3>AI Integration & APIs</h3>
+                        <p>Seamlessly integrate GPT, Gemini, and Claude into your stack with robust endpoints.</p>
+                        <ul class="tech-list" style="margin-top:10px;">
+                            <li><i data-lucide="server"></i> REST & GraphQL APIs</li>
+                            <li><i data-lucide="cloud"></i> Scalable Cloud Deploy</li>
+                        </ul>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- SECTION 3: PROCESS -->
+            <section class="section" id="process">
+                <div class="section-header">
+                    <h2 class="section-title">How We Build for You</h2>
+                    <p class="section-subtitle">A proven 4-step process that takes you from idea to intelligent, live AI
+                        product.</p>
+                </div>
+
+                <div class="bento-grid-process">
+                    <div class="bento-box process-box">
+                        <span class="p-num">01</span>
+                        <div class="p-icon"><i data-lucide="search"></i></div>
+                        <h3>Discovery & Strategy</h3>
+                        <p>We deep-dive into your business challenges, workflows, and goals to craft a laser-focused AI
+                            strategy.</p>
+                    </div>
+                    <div class="bento-box process-box">
+                        <span class="p-num">02</span>
+                        <div class="p-icon"><i data-lucide="pen-tool"></i></div>
+                        <h3>Design & Architect</h3>
+                        <p>Our AI architects design a tailored solution blueprint — scalable, secure, and perfectly
+                            aligned to your needs.</p>
+                    </div>
+                    <div class="bento-box process-box">
+                        <span class="p-num">03</span>
+                        <div class="p-icon"><i data-lucide="code"></i></div>
+                        <h3>Build & Deploy</h3>
+                        <p>Rapid development cycles with continuous integration. Your AI goes live faster than you'd
+                            expect.</p>
+                    </div>
+                    <div class="bento-box process-box">
+                        <span class="p-num">04</span>
+                        <div class="p-icon"><i data-lucide="trending-up"></i></div>
+                        <h3>Optimize & Scale</h3>
+                        <p>Post-launch monitoring, model retraining, and proactive scaling ensure your AI keeps getting
+                            smarter.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 4: WHY US & STACK -->
+            <section class="section" id="why-us">
+                <div class="section-header">
+                    <h2 class="section-title">Built for Impact,<br />Obsessed with Results</h2>
+                    <p class="section-subtitle">We don't just build AI — we build AI that transforms businesses.</p>
+                </div>
+
+                <div class="bento-grid-metrics">
+                    <div class="bento-box wide-box align-left">
+                        <div class="trust-grid-2x2">
+                            <div class="trust-feature">
+                                <h4><i data-lucide="zap" class="drop-gold" style="width:16px;"></i> Lightning Fast
+                                    Delivery</h4>
+                                <p>From kick-off to go-live in weeks, not months. Agile AI teams moving fast without
+                                    compromising quality.</p>
+                            </div>
+                            <div class="trust-feature">
+                                <h4><i data-lucide="shield-check" class="drop-teal" style="width:16px;"></i>
+                                    Enterprise-Grade Security</h4>
+                                <p>Your data, your control. End-to-end encryption, GDPR compliance, and zero-trust
+                                    architecture.</p>
+                            </div>
+                            <div class="trust-feature">
+                                <h4><i data-lucide="graduation-cap" class="drop-viol" style="width:16px;"></i>
+                                    Domain-Specific Expertise</h4>
+                                <p>From Healthcare to Fintech to E-commerce — we've solved complex AI challenges across
+                                    industries.</p>
+                            </div>
+                            <div class="trust-feature">
+                                <h4><i data-lucide="box" class="drop-indigo" style="width:16px;"></i> End-to-End
+                                    Ownership</h4>
+                                <p>Strategy → Code → Deployment → Support. One team, zero handoffs, full accountability.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Live Impact Metrics -->
+                    <div class="bento-box stack-box">
+                        <h3 class="mono-title">// LIVE_IMPACT_METRICS</h3>
+                        <div class="impact-metrics-list">
+                            <div class="imp-item">
+                                <span>Avg. Cost Reduction</span>
+                                <strong class="drop-teal" style="font-size:1.5rem;">68%</strong>
+                            </div>
+                            <div class="imp-item">
+                                <span>Process Speed Boost</span>
+                                <strong class="drop-viol" style="font-size:1.5rem;">92%</strong>
+                            </div>
+                            <div class="imp-item">
+                                <span>Error Rate Reduction</span>
+                                <strong class="drop-gold" style="font-size:1.5rem;">85%</strong>
+                            </div>
+                            <div class="imp-item">
+                                <span>Client ROI Increase</span>
+                                <strong class="drop-indigo" style="font-size:1.5rem;">3.4x</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tech Stack Banner -->
+                <div class="bento-box stack-banner" style="margin-top: 1.5rem; padding: 2rem;">
+                    <div
+                        style="font-family:'JetBrains Mono'; color:var(--text-dim); text-transform:uppercase; font-size:0.8rem; margin-bottom:1rem; text-align:center;">
+                        // Powered_By</div>
+                    <div class="tech-cloud center-cloud">
+                        <span class="tech-pill">GPT-4o</span>
+                        <span class="tech-pill">Gemini</span>
+                        <span class="tech-pill">Claude 3.7</span>
+                        <span class="tech-pill">LangChain</span>
+                        <span class="tech-pill">Groq</span>
+                        <span class="tech-pill">FastAPI</span>
+                        <span class="tech-pill">PyTorch</span>
+                        <span class="tech-pill">n8n</span>
+                        <span class="tech-pill">Supabase</span>
+                        <span class="tech-pill">AWS</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 5: CLIENT STORIES -->
+            <section class="section" id="stories">
+                <div class="section-header">
+                    <h2 class="section-title">What Our Clients Say</h2>
+                    <p class="section-subtitle">Real results from real businesses — across industries and scales.</p>
+                </div>
+
+                <div class="bento-grid-trust">
+                    <!-- Review 1 -->
+                    <div class="bento-box trust-box">
+                        <div class="stars">★★★★★</div>
+                        <p class="trust-txt">"GenYug AI completely transformed our customer support. Our AI bot handles
+                            80% of queries automatically. Response time went from hours to seconds."</p>
+                        <div class="trust-author-full">
+                            <div class="author-av">RK</div>
+                            <div class="author-info">
+                                <strong>Rajesh Kumar</strong>
+                                <span>CTO, HealthFirst Clinics</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Review 2 -->
+                    <div class="bento-box trust-box">
+                        <div class="stars">★★★★★</div>
+                        <p class="trust-txt">"The automation pipeline they built for us saves 200+ man-hours every
+                            month. The ROI was visible within the first 3 weeks of deployment."</p>
+                        <div class="trust-author-full">
+                            <div class="author-av" style="background:#14b8a6">PS</div>
+                            <div class="author-info">
+                                <strong>Priya Sharma</strong>
+                                <span>COO, LogisticsPro India</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Review 3 -->
+                    <div class="bento-box trust-box">
+                        <div class="stars">★★★★★</div>
+                        <p class="trust-txt">"Their AI data intelligence platform gives us insights we never thought
+                            possible. Predictive analytics cut our inventory waste by 45%."</p>
+                        <div class="trust-author-full">
+                            <div class="author-av" style="background:#f59e0b">AM</div>
+                            <div class="author-info">
+                                <strong>Arjun Mehta</strong>
+                                <span>Founder, RetailEdge</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 6: ENGAGE PROTOCOL (CONTACT) -->
+            <section class="section" id="engage">
+                <div class="bento-box engage-box">
+                    <div class="engage-split">
+
+                        <div class="engage-txt">
+                            <div class="mono-badge">[ COMMS.OPEN ]</div>
+                            <h2>Limited Spots — Q2 2026<br />Ready to Enter the New Age?</h2>
+                            <p>Join 50+ forward-thinking businesses already leveraging GenYug AI to automate, innovate,
+                                and dominate their markets. We'll respond within 24 hours with a custom AI roadmap.</p>
+
+                            <ul class="clean-bullet-list" style="margin-bottom: 2rem;">
+                                <li><i data-lucide="check" class="drop-teal"></i> Free 30-min Strategy Call</li>
+                                <li><i data-lucide="check" class="drop-teal"></i> No Obligation Quote</li>
+                                <li><i data-lucide="check" class="drop-teal"></i> NDA Signed on Request</li>
+                                <li><i data-lucide="check" class="drop-teal"></i> Response within 24 Hours</li>
+                            </ul>
+
+                            <div class="direct-comms">
+                                <a href="mailto:hello@genyugai.com" class="comms-node">
+                                    <i data-lucide="mail"></i> hello@genyugai.com
+                                </a>
+                                <a href="#" class="comms-node">
+                                    <i data-lucide="phone"></i> +91 98765 43210 (WhatsApp)
+                                </a>
+                                <div class="comms-node">
+                                    <i data-lucide="map-pin"></i> India — Serving Globally
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="engage-form-wrap">
+                            <form id="contactForm" class="cyber-form">
+                                <div class="form-group-row">
+                                    <div class="form-group">
+                                        <label>Full Name</label>
+                                        <input type="text" placeholder="Your name" required />
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Company / Organization</label>
+                                        <input type="text" placeholder="Your company name" required />
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>Email Address</label>
+                                    <input type="email" placeholder="you@company.com" required />
+                                </div>
+                                <div class="form-group">
+                                    <label>Service Interest</label>
+                                    <select class="cyber-select" required>
+                                        <option value="" disabled selected>Select a service...</option>
+                                        <option>Intelligent Automation</option>
+                                        <option>Custom AI Agents</option>
+                                        <option>AI Chatbots & Voice Bots</option>
+                                        <option>Data Intelligence</option>
+                                        <option>Computer Vision</option>
+                                        <option>Other / Not Sure</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Tell us about your project</label>
+                                    <textarea placeholder="Describe your challenge, goals, and timeline..."
+                                        required></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-primary btn-full magnetic" id="formSubmitBtn">
+                                    <span>Send Message</span>
+                                    <i data-lucide="send"></i>
+                                </button>
+                                <div id="formSuccess" class="form-success">
+                                    <i data-lucide="check-circle"></i> Received. We will sync within 24 hours.
+                                </div>
+                            </form>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- FOOTER BIG -->
+            <footer class="big-footer">
+                <div class="footer-grid">
+                    <div class="footer-col brand-col">
+                        <a href="#" class="brand-logo" style="margin-bottom:1rem;">
+                            <div class="logo-mark"><i data-lucide="zap"></i></div>
+                            <span class="brand-text">GenYug <span class="gradient-text">AI</span></span>
+                        </a>
+                        <p style="color:var(--text-dim); font-size:0.9rem; line-height:1.6;">Empowering businesses with
+                            next-generation AI solutions and intelligent automation. Built for the new era.</p>
+                        <div class="footer-social" style="margin-top:1.5rem;">
+                            <a href="#" class="magnetic"><i data-lucide="github"></i></a>
+                            <a href="#" class="magnetic"><i data-lucide="twitter"></i></a>
+                            <a href="#" class="magnetic"><i data-lucide="linkedin"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="footer-col">
+                        <h4>Services</h4>
+                        <a href="#">Intelligent Automation</a>
+                        <a href="#">Custom AI Agents</a>
+                        <a href="#">AI Chatbots & Voice</a>
+                        <a href="#">Data Intelligence</a>
+                        <a href="#">Computer Vision</a>
+                    </div>
+
+                    <div class="footer-col">
+                        <h4>Company</h4>
+                        <a href="#process">How It Works</a>
+                        <a href="#why-us">Why GenYug AI</a>
+                        <a href="#stories">Client Stories</a>
+                        <a href="#engage">Contact</a>
+                    </div>
+
+                    <div class="footer-col cta-col">
+                        <h4>Get Started</h4>
+                        <p style="color:var(--text-dim); font-size:0.9rem; margin-bottom:1rem;">Ready to automate your
+                            future? Book a free call today.</p>
+                        <a href="#engage" class="btn btn-ghost" style="padding:10px 20px; font-size:0.9rem;">Book Free
+                            Call</a>
+                    </div>
+                </div>
+
+                <div class="footer-bottom">
+                    <p>&copy; 2026 GenYug AI. All rights reserved. Built with passion and cutting-edge AI.</p>
+                    <div class="footer-legal">
+                        <a href="#">Privacy Policy</a>
+                        <a href="#">Terms of Service</a>
+                    </div>
+                </div>
+            </footer>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
